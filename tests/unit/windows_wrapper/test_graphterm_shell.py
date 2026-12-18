@@ -61,9 +61,9 @@ def test_graphrag_cmd_falls_back_to_module(monkeypatch):
     assert shell.graphrag_cmd() == [shell.sys.executable, "-m", "graphrag"]
 
 
-def test_graphrag_cmd_uses_exe_when_present(monkeypatch):
+def test_graphrag_cmd_keeps_selected_python_when_path_has_cli(monkeypatch):
     monkeypatch.setattr(shell.shutil, "which", lambda _: "/usr/bin/graphrag")
-    assert shell.graphrag_cmd() == ["/usr/bin/graphrag"]
+    assert shell.graphrag_cmd() == [shell.sys.executable, "-m", "graphrag"]
 
 
 def test_run_graphrag_forwards_and_returns_code(monkeypatch):
@@ -116,7 +116,6 @@ def test_find_project_root_walks_up(tmp_path: Path):
     deep = tmp_path / "input" / "docs"
     deep.mkdir(parents=True)
     assert shell.find_project_root(deep) == tmp_path
-    assert shell.find_project_root(Path("/")) is None or True
 
 
 def test_handle_line_exit():
